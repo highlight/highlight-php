@@ -288,5 +288,27 @@ class Highlight
     {
         return $this->logger;
     }
-}
 
+    public static function recordException(\Throwable $e): void
+    {
+        self::requireInitialization();
+        $record = HighlightErrorRecord::builder()
+            ->throwable($e)
+            ->build();
+        self::$highlight->captureRecord($record);
+    }
+
+    public static function recordLog(string $message, string $level = 'info', array $context = []): void
+    {
+        self::requireInitialization();
+        $severity = Severity::tryFrom(strtoupper($level)) ?? Severity::INFO;
+        
+        $record = HighlightLogRecord::builder()
+            ->message($message)
+            ->severity($severity)
+            ->attributes($context)
+            ->build();
+            
+        self::$highlight->captureRecord($record);
+    }
+}
