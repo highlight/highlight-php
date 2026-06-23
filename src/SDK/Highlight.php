@@ -114,6 +114,32 @@ class Highlight
     }
 
     /**
+     * Records an exception following the OTel exception reporting spec.
+     *
+     * @param \Throwable $throwable the throwable to record
+     * @param string|null $sessionId the session ID associated with the record
+     * @param string|null $requestId the request ID associated with the record
+     *
+     * @throws HighlightIllegalStateException  if Highlight is not initialized
+     * @throws HighlightInvalidRecordException if the record is invalid
+     */
+    public static function recordException(
+        \Throwable $throwable,
+        ?string $sessionId = null,
+        ?string $requestId = null
+    ): void {
+        self::requireInitialization();
+
+        self::$highlight->captureRecord(
+            HighlightRecord::error()
+                ->throwable($throwable)
+                ->requestId($requestId)
+                ->userSession($sessionId)
+                ->build()
+        );
+    }
+
+    /**
      * Captures an exception and sends it to Highlight.
      *
      * @param \Throwable $throwable the throwable to capture

@@ -17,12 +17,18 @@
 	"license": "Apache-2.0",
 	"require": {
 		"php": "^8.2",
+		"monolog/monolog": "^2.0 || ^3.0",
 		"open-telemetry/api": "@stable",
 		"open-telemetry/context": "@stable",
 		"open-telemetry/sem-conv": "@stable",
 		"open-telemetry/sdk": "@stable",
 		"open-telemetry/exporter-otlp": "@stable",
 		"open-telemetry/gen-otlp-protobuf": "@stable"
+	},
+	"suggest": {
+		"laravel/framework": "Required for Laravel integration",
+		"symfony/http-kernel": "Required for Symfony integration",
+		"symfony/dependency-injection": "Required for Symfony bundle"
 	},
 	"config": {
 		"sort-packages": true,

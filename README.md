@@ -28,29 +28,132 @@ Read more about our [features](#features), [values](#our-values) and [mission](#
 # Highlight PHP SDK
 
 Below are some examples demonstrating usage of the PHP SDK:
+
 ```php
-    use Highlight\SDK\Common\HighlightOptions;
-    use Highlight\SDK\Highlight;
+use Highlight\SDK\Common\HighlightOptions;
+use Highlight\SDK\Highlight;
 
+$projectId = '1jdkeo52';
 
-    $projectId = '1jdkeo52';
+// Use only a projectId to bootstrap Highlight
+if (!Highlight::isInitialized()) {
+    Highlight::init($projectId);
+}
 
-    // Use only a projectId to bootstrap Highlight
-    if (!Highlight::isInitialized()) {
-        Highlight::init($projectId);
-    }
+// Use a HighlightOptions instance to bootstrap Highlight
+$options = HighlightOptions::builder($projectId)->build();
+if (!Highlight::isInitialized()) {
+    Highlight::initWithOptions($options);
+}
 
-    // Use a HighlightOptions instance to bootstrap Highlight
-    $options = HighlightOptions::builder($projectId)->build();
-    if (!Highlight::isInitialized()) {
-        Highlight::initWithOptions($options);
-    }
+// Use a HighlightOptions instance prepped with a serviceName to bootstrap Highlight
+$options = HighlightOptions::builder($projectId)->serviceName('test-service-01')->build();
 
-    // Use a HighlightOptions instance prepped with a serviceName to bootstrap Highlight
-    $options = HighlightOptions::builder($projectId)->serviceName('test-service-01')->build();
+if (!Highlight::isInitialized()) {
+    Highlight::initWithOptions($options);
+}
+```
 
-    if (!Highlight::isInitialized()) {
-        Highlight::initWithOptions($options);
-    }
+## Laravel Integration
 
+### Installation
+
+```bash
+composer require highlight/php-sdk
+```
+
+Register the service provider in `config/app.php`:
+
+```php
+'providers' => [
+    Highlight\SDK\Framework\Laravel\HighlightServiceProvider::class,
+],
+```
+
+### Configuration
+
+Add the following to your `.env` file:
+
+```
+HIGHLIGHT_PROJECT_ID=your_project_id
+HIGHLIGHT_SERVICE_NAME=your-app-name
+HIGHLIGHT_ENVIRONMENT=production
+HIGHLIGHT_VERSION=1.0.0
+```
+
+### Middleware
+
+The middleware is automatically registered by the service provider. It will capture exceptions and extract highlight session/request headers from incoming requests.
+
+### Logging
+
+To route Laravel logs to Highlight, add the `HighlightLogHandler` to your logging configuration in `config/logging.php`:
+
+```php
+'channels' => [
+    'highlight' => [
+        'driver' => 'monolog',
+        'handler' => Highlight\SDK\Framework\Laravel\HighlightLogHandler::class,
+        'level' => env('LOG_LEVEL', 'debug'),
+    ],
+],
+```
+
+### Exception Recording
+
+You can manually record exceptions using the `recordException` method:
+
+```php
+use Highlight\SDK\Highlight;
+
+try {
+    // your code
+} catch (\Throwable $e) {
+    Highlight::recordException($e);
+    throw $e;
+}
+```
+
+## Symfony Integration
+
+### Installation
+
+```bash
+composer require highlight/php-sdk
+```
+
+Register the bundle in `config/bundles.php`:
+
+```php
+return [
+    Highlight\SDK\Framework\Symfony\HighlightBundle::class => ['all' => true],
+];
+```
+
+### Configuration
+
+Add the following to your `.env` file:
+
+```
+HIGHLIGHT_PROJECT_ID=your_project_id
+HIGHLIGHT_SERVICE_NAME=your-app-name
+HIGHLIGHT_ENVIRONMENT=production
+HIGHLIGHT_VERSION=1.0.0
+```
+
+### Middleware
+
+The middleware is automatically registered as an event subscriber. It captures exceptions and extracts highlight session/request headers from incoming requests.
+
+### Logging
+
+To route Symfony logs to Highlight, add the `HighlightLogHandler` to your `config/packages/monolog.yaml`:
+
+```yaml
+monolog:
+    handlers:
+        highlight:
+            type: service
+            id: Highlight\SDK\Framework\Symfony\HighlightLogHandler
+            level: info
 ```
