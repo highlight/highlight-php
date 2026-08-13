@@ -61,7 +61,7 @@ class HighlightOpenTelemetry
 
         $attributes = [
             HighlightAttributes::HIGHLIGHT_PROJECT_ID => $options->getProjectId(),
-            ResourceAttributes::DEPLOYMENT_ENVIRONMENT => $options->getEnvironment(),
+            ResourceAttributes::DEPLOYMENT_ENVIRONMENT_NAME => $options->getEnvironment(),
             ResourceAttributes::SERVICE_INSTANCE_ID => SessionId::get()->__toString(),
             ResourceAttributes::SERVICE_VERSION => $options->getVersion(),
             ResourceAttributes::SERVICE_NAME => $options->getServiceName()    

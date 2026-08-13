@@ -52,5 +52,35 @@ Below are some examples demonstrating usage of the PHP SDK:
     if (!Highlight::isInitialized()) {
         Highlight::initWithOptions($options);
     }
+```
 
+## Laravel
+
+The service provider is auto-discovered. Set your project ID:
+
+```env
+HIGHLIGHT_PROJECT_ID=your_project_id
+```
+
+That's it — uncaught exceptions Laravel would normally report are now also sent to Highlight via `Highlight::captureException()`.
+
+To also route Laravel logs to Highlight, add the `highlight` channel to `config/logging.php` and include it in your stack:
+
+```php
+'channels' => [
+    'stack' => [
+        'driver' => 'stack',
+        'channels' => ['single', 'highlight'],
+    ],
+
+    'highlight' => [
+        'driver' => 'highlight',
+    ],
+],
+```
+
+Publish the config file to customize it further:
+
+```bash
+php artisan vendor:publish --tag=highlight-config
 ```

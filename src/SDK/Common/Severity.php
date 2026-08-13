@@ -39,52 +39,34 @@ class Severity
         $this->priority = $priority;
     }
 
-    public static function trace(string $text = null, Priority $priority = null): Severity
+    public static function trace(?string $text = null, ?Priority $priority = null): Severity
     {
-        if ($text === null) {
-            $priority = $priority ?? Priority::LOW;
-        }
-        return new Severity($text, self::TRACE_ID, $priority);
+        return new Severity($text ?? "TRACE", self::TRACE_ID, $priority ?? Priority::LOW());
     }
 
-    public static function debug(string $text = null, Priority $priority = null): Severity
+    public static function debug(?string $text = null, ?Priority $priority = null): Severity
     {
-        if ($text === null) {
-            $priority = $priority ?? Priority::LOW;
-        }
-        return new Severity($text, self::DEBUG_ID, $priority);
+        return new Severity($text ?? "DEBUG", self::DEBUG_ID, $priority ?? Priority::LOW());
     }
 
-    public static function info(string $text = null, Priority $priority = null): Severity
+    public static function info(?string $text = null, ?Priority $priority = null): Severity
     {
-        if ($text === null) {
-            $priority = $priority ?? Priority::LOW;
-        }
-        return new Severity($text, self::INFO_ID, $priority);
+        return new Severity($text ?? "INFO", self::INFO_ID, $priority ?? Priority::LOW());
     }
 
-    public static function warn(string $text = null, Priority $priority = null): Severity
+    public static function warn(?string $text = null, ?Priority $priority = null): Severity
     {
-        if ($text === null) {
-            $priority = $priority ?? Priority::LOW;
-        }
-        return new Severity($text, self::WARN_ID, $priority);
+        return new Severity($text ?? "WARN", self::WARN_ID, $priority ?? Priority::LOW());
     }
 
-    public static function error(string $text = null, Priority $priority = null): Severity
+    public static function error(?string $text = null, ?Priority $priority = null): Severity
     {
-        if ($text === null) {
-            $priority = $priority ?? Priority::LOW;
-        }
-        return new Severity($text, self::ERROR_ID, $priority);
+        return new Severity($text ?? "ERROR", self::ERROR_ID, $priority ?? Priority::LOW());
     }
 
-    public static function fatal(string $text = null, Priority $priority = null): Severity
+    public static function fatal(?string $text = null, ?Priority $priority = null): Severity
     {
-        if ($text === null) {
-            $priority = $priority ?? Priority::LOW;
-        }
-        return new Severity($text, self::FATAL_ID, $priority);
+        return new Severity($text ?? "FATAL", self::FATAL_ID, $priority ?? Priority::LOW());
     }
 
     public function id(): int
