@@ -57,7 +57,7 @@
 		"guzzlehttp/psr7": "^2.1",
 		"mikey179/vfsstream": "^1.6.11",
 		"mockery/mockery": "^1.5.1",
-		"monolog/monolog": "^2.3",
+		"monolog/monolog": "^2.3|^3.0",
 		"nikic/php-parser": "^4.15.4",
 		"nyholm/psr7": "^1.4",
 		"open-telemetry/dev-tools": "dev-main",
@@ -78,10 +78,23 @@
 		"qossmic/deptrac-shim": "^0.24 || ^1",
 		"rector/rector": ">=0.15.20",
 		"symfony/http-client": "^5.2",
-		"symfony/yaml": "^6 || ^5"
+		"symfony/yaml": "^6 || ^5",
+		"illuminate/support": "^9.0 || ^10.0 || ^11.0 || ^12.0",
+		"illuminate/log": "^9.0 || ^10.0 || ^11.0 || ^12.0",
+		"illuminate/http": "^9.0 || ^10.0 || ^11.0 || ^12.0"
 	},
   "scripts": {
     "testSilent": "vendor/bin/phpunit tests",
     "test": "@testSilent --verbose"
-  }
+  },
+	"suggest": {
+		"illuminate/support": "Required to use the bundled Laravel service provider (^9.0 || ^10.0 || ^11.0 || ^12.0)."
+	},
+	"extra": {
+		"laravel": {
+			"providers": [
+				"Highlight\\SDK\\Laravel\\HighlightServiceProvider"
+			]
+		}
+	}
 }
